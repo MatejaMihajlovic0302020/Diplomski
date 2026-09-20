@@ -1,0 +1,79 @@
+﻿@model IEnumerable<NestaliLjubimci.Models.Sighting>
+
+@{
+    ViewData["Title"] = "Prijave viđenja";
+}
+
+<div class="container mt-5">
+
+    <h2>Prijave viđenja</h2>
+
+    <p class="text-muted">
+        Prijave za ljubimca:
+        <strong>@ViewBag.PetAd.PetType</strong>
+    </p>
+
+    <hr />
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            Još nema prijava viđenja za ovaj oglas.
+        </div>
+    }
+    else
+    {
+        @foreach (var sighting in Model)
+        {
+            <div class="card mb-4 shadow-sm">
+
+                <div class="card-body">
+
+                    <h5 class="card-title">
+                        Viđenje prijavio/la:
+                        @sighting.User.Name
+                    </h5>
+
+                    <p>
+                        <strong>Lokacija:</strong>
+                        @sighting.Location
+                    </p>
+
+                    <p>
+                        <strong>Poruka:</strong><br />
+                        @sighting.Message
+                    </p>
+
+                    @if (!string.IsNullOrEmpty(sighting.ImagePath))
+                    {
+                        <div class="mt-3">
+                            <strong>Fotografija:</strong>
+
+                            <br />
+
+                            <img src="@sighting.ImagePath"
+                                 alt="Fotografija viđenja"
+                                 class="img-fluid rounded mt-2"
+                                 style="max-width: 500px; max-height: 500px; object-fit: cover;" />
+                        </div>
+                    }
+
+                    <p class="text-muted mt-3 mb-0">
+                        <small>
+                            @sighting.CreatedAt.ToString("dd.MM.yyyy. HH:mm")
+                        </small>
+                    </p>
+
+                </div>
+
+            </div>
+        }
+    }
+
+    <a asp-action="Details"
+       asp-route-id="@ViewBag.PetAd.Id"
+       class="btn btn-secondary">
+        Nazad na oglas
+    </a>
+
+</div>

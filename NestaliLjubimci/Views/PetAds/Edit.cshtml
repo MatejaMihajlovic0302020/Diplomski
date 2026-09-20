@@ -1,0 +1,145 @@
+﻿@model NestaliLjubimci.Models.PetAd
+
+@{
+    ViewData["Title"] = "Izmeni oglas";
+}
+
+<div class="container mt-5">
+
+    <h2>Izmeni oglas</h2>
+
+    <form asp-action="Edit"
+          asp-route-id="@Model.Id"
+          method="post"
+          enctype="multipart/form-data">
+
+        <div asp-validation-summary="All"
+             class="text-danger mb-3"></div>
+
+        <div class="mb-3">
+            <label class="form-label">Vrsta ljubimca</label>
+
+            <select asp-for="PetType"
+                    class="form-select">
+
+                <option value="Pas">Pas</option>
+                <option value="Mačka">Mačka</option>
+                <option value="Drugo">Drugo</option>
+
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Rasa</label>
+
+            <input asp-for="Breed"
+                   class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Pol</label>
+
+            <select asp-for="Gender"
+                    class="form-select">
+
+                <option value="Mužjak">Mužjak</option>
+                <option value="Ženka">Ženka</option>
+
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Starost</label>
+
+            <input asp-for="Age"
+                   type="number"
+                   class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Opis</label>
+
+            <textarea asp-for="Description"
+                      class="form-control"
+                      rows="4"></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">
+                Prepoznatljive karakteristike
+            </label>
+
+            <textarea asp-for="Characteristics"
+                      class="form-control"
+                      rows="3"></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">
+                Lokacija nestanka
+            </label>
+
+            <input asp-for="MissingLocation"
+                   class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">
+                Datum nestanka
+            </label>
+
+            <input asp-for="MissingDate"
+                   type="date"
+                   class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">
+                Kontakt
+            </label>
+
+            <input asp-for="Contact"
+                   class="form-control" />
+        </div>
+
+        @if (!string.IsNullOrEmpty(Model.ImagePath))
+        {
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Trenutna fotografija
+                </label>
+
+                <br />
+
+                <img src="@Model.ImagePath"
+                     class="img-fluid rounded"
+                     style="max-width: 400px; max-height: 400px; object-fit: cover;" />
+
+            </div>
+        }
+
+        <div class="mb-3">
+            <label class="form-label">
+                Nova fotografija
+            </label>
+
+            <input type="file"
+                   name="imageFile"
+                   class="form-control"
+                   accept="image/*" />
+        </div>
+
+        <button type="submit"
+                class="btn btn-success">
+            Sačuvaj izmene
+        </button>
+
+        <a asp-action="MyAds"
+           class="btn btn-secondary">
+            Nazad
+        </a>
+
+    </form>
+
+</div>

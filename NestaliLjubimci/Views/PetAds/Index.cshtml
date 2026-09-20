@@ -1,0 +1,525 @@
+﻿@model IEnumerable<NestaliLjubimci.Models.PetAd>
+
+@{
+    ViewData["Title"] = "Nestali ljubimci";
+}
+
+<style>
+    body {
+       background: var(--bg-color);
+       color: var(--text-color);
+    }
+
+    .pets-page {
+        min-height: 100vh;
+        padding: 35px 0;
+    }
+
+    .filter-panel {
+        background: var(--card-bg);
+        color: var(--text-color);
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        padding: 24px;
+        position: sticky;
+        top: 20px;
+    }
+
+    .filter-title {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 28px;
+    }
+
+        .filter-title h4 {
+            font-weight: 700;
+            margin: 0;
+        }
+
+    .reset-link {
+        color: #ffc83d;
+        text-decoration: none;
+        font-weight: 500;
+    }
+
+    .filter-label {
+        font-weight: 600;
+        margin-bottom: 8px;
+        display: block;
+    }
+
+    .filter-panel .form-select,
+    .filter-panel .form-control {
+        background: var(--card-bg);
+        color: var(--text-color);
+        border: 1px solid var(--border-color);
+        color: #eee;
+        border-radius: 6px;
+    }
+
+        .filter-panel .form-select:focus,
+        .filter-panel .form-control:focus {
+            background: var(--card-bg);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            border-color: #ffc83d;
+            box-shadow: 0 0 0 0.15rem rgba(255, 200, 61, 0.15);
+        }
+
+    .results-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 22px;
+    }
+
+    .results-count {
+        color: #aaa;
+    }
+
+        .results-count strong {
+            color: #fff;
+        }
+
+    .pet-card {
+        background: var(--card-bg);
+        color: var(--text-color);
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        overflow: hidden;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+        .pet-card:hover {
+            transform: translateY(-3px);
+            border-color: #ffc83d;
+        }
+
+    .pet-image-wrapper {
+        height: 210px;
+        position: relative;
+        background: #111;
+    }
+
+    .pet-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .no-image {
+        height: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #888;
+    }
+
+    .status-badge {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        padding: 6px 10px;
+        border-radius: 5px;
+        font-size: 13px;
+        font-weight: 700;
+        background: #dc3545;
+        color: white;
+    }
+
+    .type-badge {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        padding: 6px 10px;
+        border-radius: 5px;
+        font-size: 13px;
+        font-weight: 600;
+        background: #15171a;
+        border: 1px solid #777;
+        color: white;
+    }
+
+    .pet-card-body {
+        padding: 18px;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+    }
+
+    .pet-title {
+        font-size: 19px;
+        font-weight: 700;
+        margin-bottom: 12px;
+    }
+
+    .pet-description {
+        color: #bbb;
+        font-size: 14px;
+        line-height: 1.6;
+        min-height: 68px;
+    }
+
+    .pet-info {
+        color: #ccc;
+        font-size: 14px;
+        margin-top: 14px;
+    }
+
+        .pet-info div {
+            margin-bottom: 8px;
+        }
+
+        .pet-info span {
+            color: #aaa;
+        }
+
+    .details-button {
+        display: block;
+        width: 100%;
+        margin-top: auto;
+        padding: 10px;
+        text-align: center;
+        border: 1px solid #45484d;
+        border-radius: 6px;
+        color: white;
+        text-decoration: none;
+        font-weight: 600;
+        transition: 0.2s;
+    }
+
+        .details-button:hover {
+            background: #ffc83d;
+            border-color: #ffc83d;
+            color: #111;
+        }
+
+    .new-ad-button {
+        background: #ffc83d;
+        border: none;
+        color: #111;
+        font-weight: 700;
+    }
+
+        .new-ad-button:hover {
+            background: #ffd45c;
+            color: #111;
+        }
+
+    @@media (max-width: 991px) {
+        .filter-panel {
+            position: static;
+            margin-bottom: 25px;
+        }
+    }
+    .filter-panel input,
+    .filter-panel select {
+    background: var(--input-bg);
+    color: var(--input-text);
+    border-color: var(--border-color);
+    }
+
+    .filter-panel input::placeholder {
+    color: var(--muted-text);
+    }
+
+</style>
+
+<div class="container-fluid pets-page">
+
+    <div class="container-fluid">
+
+        <div class="row g-4">
+
+            <div class="col-lg-3 col-xl-2">
+
+                <div class="filter-panel">
+
+                    <div class="filter-title">
+                        <h4>FILTERI</h4>
+
+                        <a asp-action="Index"
+                           class="reset-link">
+                            Reset
+                        </a>
+                    </div>
+
+                    <form asp-action="Index" method="get">
+
+                        <div class="mb-4">
+
+                            <label class="filter-label">
+                                Vrsta ljubimca
+                            </label>
+
+                            <select name="petType"
+                                    class="form-select">
+
+                                @if (string.IsNullOrEmpty(ViewBag.PetType))
+                                {
+                                    <option value="" selected>
+                                        Sve vrste
+                                    </option>
+                                }
+                                else
+                                {
+                                    <option value="">
+                                        Sve vrste
+                                    </option>
+                                }
+
+                                @if (ViewBag.PetType == "Pas")
+                                {
+                                    <option value="Pas" selected>
+                                        Pas
+                                    </option>
+                                }
+                                else
+                                {
+                                    <option value="Pas">
+                                        Pas
+                                    </option>
+                                }
+
+                                @if (ViewBag.PetType == "Mačka")
+                                {
+                                    <option value="Mačka" selected>
+                                        Mačka
+                                    </option>
+                                }
+                                else
+                                {
+                                    <option value="Mačka">
+                                        Mačka
+                                    </option>
+                                }
+
+                                @if (ViewBag.PetType == "Drugo")
+                                {
+                                    <option value="Drugo" selected>
+                                        Drugo
+                                    </option>
+                                }
+                                else
+                                {
+                                    <option value="Drugo">
+                                        Drugo
+                                    </option>
+                                }
+
+                            </select>
+
+                        </div>
+
+                        <div class="mb-4">
+
+                            <label class="filter-label">
+                                Status oglasa
+                            </label>
+
+                            <select class="form-select" disabled>
+                                <option>
+                                    Svi aktivni
+                                </option>
+                            </select>
+
+                        </div>
+
+                        <div class="mb-4">
+
+                            <label class="filter-label">
+                                Mesto nestanka
+                            </label>
+
+                            <input type="text"
+                                   name="location"
+                                   value="@ViewBag.Location"
+                                   class="form-control"
+                                   placeholder="Npr. Beograd" />
+
+                        </div>
+
+                        <div class="mb-4">
+
+                            <label class="filter-label">
+                                Datum nestanka
+                            </label>
+
+                            <div class="mb-3">
+                                <label class="form-label">
+                                    Sortiranje
+                                </label>
+
+                                <select name="sort" class="form-select">
+                                    <option value=""
+                                            selected="@(ViewBag.Sort == null ? "selected" : null)">
+                                        Najnoviji prvo
+                                    </option>
+
+                                    <option value="oldest"
+                                            selected="@(ViewBag.Sort == "oldest" ? "selected" : null)">
+                                        Najstariji prvo
+                                    </option>
+                                </select>
+                            </div>
+
+                            <input type="date"
+                                   name="missingDate"
+                                   value="@ViewBag.MissingDate"
+                                   class="form-control" />
+
+                        </div>
+
+                        <button type="submit"
+                                class="btn btn-warning w-100">
+                             Pretraži
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-9 col-xl-10">
+
+                <div class="results-header">
+
+                    <div class="results-count">
+                        Prikazuje se
+                        <strong>@Model.Count()</strong>
+                        oglasa
+                    </div>
+
+                    @if (Context.Session.GetInt32("UserId") != null)
+                    {
+                        <a asp-action="Create"
+                           class="btn new-ad-button">
+                            + Prijavi nestalog ljubimca
+                        </a>
+                    }
+
+                </div>
+
+
+                @if (!Model.Any())
+                {
+                    <div class="alert alert-secondary">
+                        Nema oglasa koji odgovaraju pretrazi.
+                    </div>
+                }
+                else
+                {
+
+                    <div class="row g-4">
+
+                        @foreach (var ad in Model)
+                        {
+                            <div class="col-sm-6 col-xl-3">
+
+                                <div class="pet-card">
+
+                                    <div class="pet-image-wrapper">
+
+                                        @if (!string.IsNullOrEmpty(ad.ImagePath))
+                                        {
+                                            <img src="@ad.ImagePath"
+                                                 class="pet-image"
+                                                 alt="Fotografija ljubimca" />
+                                        }
+                                        else
+                                        {
+                                            <div class="no-image">
+                                                Nema fotografije
+                                            </div>
+                                        }
+
+                                        <div class="status-badge">
+                                            NESTAO
+                                        </div>
+
+                                        <div class="type-badge">
+                                            @ad.PetType
+                                        </div>
+
+                                    </div>
+
+                                    <div class="pet-card-body">
+
+                                        <div class="pet-title">
+
+                                            @ad.PetType
+
+                                            @if (!string.IsNullOrEmpty(ad.Breed))
+                                            {
+                                                <span>
+                                                    - @ad.Breed
+                                                </span>
+                                            }
+
+                                        </div>
+
+
+                                        <div class="pet-description">
+
+                                            @if (!string.IsNullOrEmpty(ad.Description))
+                                            {
+                                                @ad.Description
+                                            }
+                                            else
+                                            {
+                                                <span>
+                                                    Nema dodatnog opisa.
+                                                </span>
+                                            }
+
+                                        </div>
+
+
+                                        <div class="pet-info">
+
+                                            <div>
+                                                📍
+                                                <span>
+                                                    @ad.MissingLocation
+                                                </span>
+                                            </div>
+
+                                            <div>
+                                                📅
+                                                <span>
+                                                    @ad.MissingDate.ToString("dd.MM.yyyy.")
+                                                </span>
+                                            </div>
+
+                                        </div>
+
+
+                                        <a asp-action="Details"
+                                           asp-route-id="@ad.Id"
+                                           class="details-button">
+                                            Pogledaj detalje
+                                        </a>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+                        }
+
+                    </div>
+
+                }
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,152 @@
+﻿@model IEnumerable<NestaliLjubimci.Models.PetAd>
+
+@{
+    ViewData["Title"] = "Moji oglasi";
+}
+
+<div class="container mt-5">
+
+    <h2 class="mb-4">Moji oglasi</h2>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            Još uvek nemate nijedan oglas.
+        </div>
+
+        <a asp-action="Create" class="btn btn-primary">
+            + Dodaj oglas
+        </a>
+    }
+    else
+    {
+        <div class="row">
+
+            @foreach (var ad in Model)
+            {
+                <div class="col-md-6 col-lg-4 mb-4">
+
+                    <div class="card shadow-sm h-100">
+
+                        @if (!string.IsNullOrEmpty(ad.ImagePath))
+                        {
+                            <img src="@ad.ImagePath"
+                                 class="card-img-top"
+                                 style="height:220px; object-fit:cover;"
+                                 alt="Slika ljubimca" />
+                        }
+
+                        <div class="card-body d-flex flex-column">
+
+                            <h5 class="card-title">
+                                @ad.PetType
+                            </h5>
+
+                            <p>
+                                <strong>Rasa:</strong>
+                                @ad.Breed
+                            </p>
+
+                            <p>
+                                <strong>Lokacija:</strong>
+                                @ad.MissingLocation
+                            </p>
+
+                            <p>
+                                <strong>Datum:</strong>
+                                @ad.MissingDate.ToString("dd.MM.yyyy.")
+                            </p>
+
+                            <p>
+                                <strong>Status:</strong>
+
+                                @if (ad.Status == NestaliLjubimci.Models.PetAdStatus.Active)
+                                {
+                                    <span class="badge bg-danger">
+                                        Nestao
+                                    </span>
+                                }
+                                else if (ad.Status == NestaliLjubimci.Models.PetAdStatus.Found)
+                                {
+                                    <span class="badge bg-success">
+                                        Pronađen
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">
+                                        Arhiviran
+                                    </span>
+                                }
+                            </p>
+
+                            <div class="mt-auto">
+
+                                <a asp-action="Details"
+                                   asp-route-id="@ad.Id"
+                                   class="btn btn-primary">
+                                    Detalji
+                                </a>
+
+                                <a asp-action="Edit"
+                                   asp-route-id="@ad.Id"
+                                   class="btn btn-warning">
+                                     Izmeni
+                                </a>
+
+                                @if (ad.Status != NestaliLjubimci.Models.PetAdStatus.Archived)
+                                {
+                                    <form asp-action="Archive"
+                                          asp-route-id="@ad.Id"
+                                          method="post"
+                                          class="d-inline">
+
+                                        <button type="submit"
+                                                class="btn btn-secondary">
+                                            Arhiviraj
+                                        </button>
+
+                                    </form>
+                                    <form asp-action="Delete"
+                                          asp-route-id="@ad.Id"
+                                          method="post"
+                                          class="d-inline"
+                                          onsubmit="return confirm('Da li ste sigurni da želite da obrišete ovaj oglas?');">
+
+                                        <button type="submit"
+                                                class="btn btn-danger">
+                                            Obriši
+                                        </button>
+
+                                    </form>
+
+                                }
+
+                                @if (ad.Status == NestaliLjubimci.Models.PetAdStatus.Archived)
+                                {
+                                    <form asp-action="Activate"
+                                          asp-route-id="@ad.Id"
+                                          method="post"
+                                          class="d-inline">
+
+                                        <button type="submit"
+                                                class="btn btn-success">
+                                             Vrati oglas
+                                        </button>
+
+                                    </form>
+                                }
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+    }
+
+</div>

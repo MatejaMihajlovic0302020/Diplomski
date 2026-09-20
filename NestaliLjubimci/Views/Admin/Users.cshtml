@@ -1,0 +1,73 @@
+﻿@model IEnumerable<NestaliLjubimci.Models.User>
+
+@{
+    ViewData["Title"] = "Korisnici";
+}
+
+<div class="container mt-5">
+
+    <h2>Upravljanje korisnicima</h2>
+
+    <p class="text-muted">
+        Pregled svih registrovanih korisnika.
+    </p>
+
+    <hr />
+
+    <table class="table table-bordered table-striped">
+
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Ime</th>
+                <th>Email</th>
+                <th>Uloga</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            @foreach (var user in Model)
+            {
+                <tr>
+
+                    <td>
+                        @user.Id
+                    </td>
+
+                    <td>
+                        @user.Name
+                    </td>
+
+                    <td>
+                        @user.Email
+                    </td>
+
+                    <td>
+                        @if (user.Role == "Admin")
+                        {
+                            <span class="badge bg-danger">
+                                Administrator
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-primary">
+                                Korisnik
+                            </span>
+                        }
+                    </td>
+
+                </tr>
+            }
+
+        </tbody>
+
+    </table>
+
+    <a asp-action="Index"
+       class="btn btn-secondary">
+        Nazad na admin panel
+    </a>
+
+</div>

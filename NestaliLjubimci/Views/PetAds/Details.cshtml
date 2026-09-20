@@ -1,0 +1,126 @@
+﻿@model NestaliLjubimci.Models.PetAd
+
+@{
+    ViewData["Title"] = "Detalji oglasa";
+}
+
+<div class="container mt-5">
+
+    <div class="row">
+
+        <div class="col-md-6">
+
+            @if (!string.IsNullOrEmpty(Model.ImagePath))
+            {
+                <img src="@Model.ImagePath"
+                     class="img-fluid rounded shadow"
+                     alt="Fotografija ljubimca" />
+            }
+            else
+            {
+                <div class="alert alert-secondary">
+                    Fotografija nije dostupna.
+                </div>
+            }
+
+        </div>
+
+        <div class="col-md-6">
+
+            <h2>
+                @Model.PetType
+                @if (!string.IsNullOrEmpty(Model.Breed))
+                {
+                    <span>- @Model.Breed</span>
+                }
+            </h2>
+
+            <hr />
+
+            <p>
+                <strong>Pol:</strong>
+                @Model.Gender
+            </p>
+
+            <p>
+                <strong>Starost:</strong>
+                @Model.Age godina
+            </p>
+
+            <p>
+                <strong>Mesto nestanka:</strong>
+                @Model.MissingLocation
+            </p>
+
+            <p>
+                <strong>Datum nestanka:</strong>
+                @Model.MissingDate.ToString("dd.MM.yyyy")
+            </p>
+
+            <p>
+                <strong>Opis:</strong><br />
+                @Model.Description
+            </p>
+
+            <p>
+                <strong>Prepoznatljive karakteristike:</strong><br />
+                @Model.Characteristics
+            </p>
+
+            <p>
+                <strong>Kontakt vlasnika:</strong>
+                @Model.Contact
+            </p>
+
+            <p>
+                <strong>Objavio:</strong>
+                @Model.User?.Name
+            </p>
+
+            <p>
+                <strong>Status:</strong>
+                @Model.Status
+            </p>
+
+            @if (Context.Session.GetInt32("UserId") != null)
+            {
+                <a asp-action="ReportSighting"
+                   asp-route-id="@Model.Id"
+                   class="btn btn-success">
+                    Prijavi viđenje
+                </a>
+            }
+            @if (Context.Session.GetInt32("UserId") == Model.UserId)
+            {
+                <a asp-action="Sightings"
+                   asp-route-id="@Model.Id"
+                   class="btn btn-info">
+                    📩 Prijave viđenja
+                </a>
+            }
+            @if (Context.Session.GetInt32("UserId") == Model.UserId
+    && Model.Status == NestaliLjubimci.Models.PetAdStatus.Active)
+            {
+                <form asp-action="MarkAsFound"
+                      asp-route-id="@Model.Id"
+                      method="post"
+                      class="d-inline">
+
+                    <button type="submit"
+                            class="btn btn-success">
+                        ✓ Označi kao pronađen
+                    </button>
+
+                </form>
+            }
+
+            <a asp-action="Index"
+               class="btn btn-secondary">
+                Nazad na oglase
+            </a>
+
+        </div>
+
+    </div>
+
+</div>

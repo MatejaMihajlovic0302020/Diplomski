@@ -1,0 +1,42 @@
+﻿@{
+    ViewData["Title"] = "Početna";
+}
+
+<div class="container mt-5">
+
+    <div class="text-center py-5">
+
+        <h1 class="display-4 fw-bold">
+          Nestali Ljubimci
+        </h1>
+
+        <div class="mt-4">
+
+            <a asp-controller="PetAds"
+               asp-action="Index"
+               class="btn btn-primary btn-lg me-2">
+                 Pogledaj nestale ljubimce
+            </a>
+
+            @if (Context.Session.GetInt32("UserId") != null)
+            {
+                <a asp-controller="PetAds"
+                   asp-action="Create"
+                   class="btn btn-success btn-lg">
+                   Prijavi nestalog ljubimca
+                </a>
+            }
+            else
+            {
+                <a asp-controller="Account"
+                   asp-action="Login"
+                   class="btn btn-success btn-lg">
+                    Prijavi se i dodaj oglas
+                </a>
+            }
+
+        </div>
+
+    </div>
+
+</div>

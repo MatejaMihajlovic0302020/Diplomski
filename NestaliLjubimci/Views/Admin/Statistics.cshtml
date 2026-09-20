@@ -1,0 +1,104 @@
+﻿@{
+    ViewData["Title"] = "Statistika";
+}
+
+<div class="container mt-5">
+
+    <h2>Statistika sistema</h2>
+
+    <p class="text-muted">
+        Pregled trenutnog stanja oglasa.
+    </p>
+
+    <hr />
+
+    <div class="row">
+
+        <div class="col-md-3 mb-4">
+            <div class="card text-center shadow-sm">
+                <div class="card-body">
+                    <h6>Ukupno oglasa</h6>
+                    <h2>@ViewBag.TotalAds</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-4">
+            <div class="card text-center shadow-sm">
+                <div class="card-body">
+                    <h6>Aktivni oglasi</h6>
+                    <h2>@ViewBag.ActiveAds</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-4">
+            <div class="card text-center shadow-sm">
+                <div class="card-body">
+                    <h6>Pronađeni ljubimci</h6>
+                    <h2>@ViewBag.FoundAds</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-4">
+            <div class="card text-center shadow-sm">
+                <div class="card-body">
+                    <h6>Arhivirani oglasi</h6>
+                    <h2>@ViewBag.ArchivedAds</h2>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <h4 class="mt-4">Oglasi po vrsti ljubimca</h4>
+
+    <div class="row mt-3">
+
+        <div class="col-md-4 mb-4">
+            <div class="card text-center shadow-sm">
+                <div class="card-body">
+                    <h5>Psi</h5>
+                    <h2>@ViewBag.DogAds</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card text-center shadow-sm">
+                <div class="card-body">
+                    <h5>Mačke</h5>
+                    <h2>@ViewBag.CatAds</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card text-center shadow-sm">
+                <div class="card-body">
+                    <h5>Ostali</h5>
+                    <h2>@ViewBag.OtherAds</h2>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="card shadow-sm mt-3">
+        <div class="card-body text-center">
+            <h5>Broj različitih lokacija</h5>
+            <h2>@ViewBag.Locations</h2>
+        </div>
+    </div>
+
+    <div class="mt-4">
+
+        <a asp-action="Index"
+           class="btn btn-secondary">
+            ← Nazad na admin panel
+        </a>
+
+    </div>
+
+</div>

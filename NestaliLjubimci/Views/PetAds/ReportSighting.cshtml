@@ -1,0 +1,84 @@
+﻿@{
+    ViewData["Title"] = "Prijavi viđenje";
+}
+
+<div class="container mt-5">
+
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+
+            <h2 class="mb-4">Prijavi viđenje ljubimca</h2>
+
+            <div class="alert alert-info">
+                Ako ste videli ovog ljubimca, unesite što više
+                korisnih informacija kako bi vlasnik mogao da ga pronađe.
+            </div>
+
+            <form asp-action="ReportSighting"
+                  method="post"
+                  enctype="multipart/form-data">
+
+                <input type="hidden"
+                       name="petAdId"
+                       value="@ViewBag.PetAd.Id" />
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Mesto gde ste videli ljubimca
+                    </label>
+
+                    <input type="text"
+                           name="location"
+                           class="form-control"
+                           placeholder="Npr. Novi Beograd, park..."
+                           required />
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Poruka vlasniku
+                    </label>
+
+                    <textarea name="message"
+                              class="form-control"
+                              rows="5"
+                              placeholder="Opišite gde i kada ste videli ljubimca..."
+                              required></textarea>
+
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">
+                        Fotografija viđenja
+                    </label>
+
+                    <input type="file"
+                           name="imageFile"
+                           class="form-control"
+                           accept="image/*" />
+
+                    <small class="text-muted">
+                        Možete dodati fotografiju ljubimca kojeg ste videli.
+                    </small>
+                </div>
+
+                <button type="submit"
+                        class="btn btn-success">
+                    Pošalji prijavu
+                </button>
+
+                <a asp-action="Details"
+                   asp-route-id="@ViewBag.PetAd.Id"
+                   class="btn btn-secondary">
+                    Nazad
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>

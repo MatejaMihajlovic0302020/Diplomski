@@ -1,0 +1,268 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - NestaliLjubimci</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/NestaliLjubimci.styles.css" asp-append-version="true" />
+    <style>
+
+    :root {
+        --bg-color: #ffffff;
+        --text-color: #172554;
+        --card-bg: #ffffff;
+        --border-color: #dbe3ef;
+        --input-bg: #ffffff;
+        --input-text: #172554;
+        --navbar-bg: #ffffff;
+        --muted-text: #64748b;
+        --primary-color: #2563eb;
+        --primary-hover: #1d4ed8;
+    }
+    body.dark-theme {
+        --bg-color: #0b0d0f;
+        --text-color: #ffffff;
+        --card-bg: #191b1f;
+        --border-color: #34373d;
+        --input-bg: #111316;
+        --input-text: #ffffff;
+        --navbar-bg: #ffffff;
+        --muted-text: #a1a1aa;
+        --primary-color: #2563eb;
+        --primary-hover: #1d4ed8;
+    }
+
+    body {
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .theme-card,
+    .card,
+    .filter-panel,
+    .pet-card {
+        background-color: var(--card-bg);
+        color: var(--text-color);
+        border-color: var(--border-color);
+    }
+
+    .form-control,
+    .form-select {
+        background-color: var(--input-bg);
+        color: var(--input-text);
+        border-color: var(--border-color);
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+        background-color: var(--input-bg);
+        color: var(--input-text);
+    }
+
+    .text-muted {
+        color: var(--muted-text) !important;
+    }
+
+    .theme-switch {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-right: 20px;
+    }
+
+    .theme-switch-label {
+        font-size: 14px;
+        white-space: nowrap;
+    }
+
+    .theme-toggle {
+        width: 48px;
+        height: 24px;
+        position: relative;
+        appearance: none;
+        background-color: #64748b;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: 0.2s;
+        margin: 0;
+    }
+
+    .theme-toggle::before {
+        content: "";
+        position: absolute;
+        width: 18px;
+        height: 18px;
+        left: 3px;
+        top: 3px;
+        background-color: white;
+        border-radius: 50%;
+        transition: 0.2s;
+    }
+
+    .theme-toggle:checked {
+        background-color: #2563eb;
+    }
+
+    .theme-toggle:checked::before {
+        transform: translateX(24px);
+    }
+</style>
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+            <div class="container-fluid">
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">NestaliLjubimci</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+
+                        <li class="nav-item">
+                            <a class="nav-link text-dark"
+                               asp-controller="Home"
+                               asp-action="Index">
+                                Početna
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link text-dark"
+                               asp-controller="PetAds"
+                               asp-action="Index">
+                                Oglasi
+                            </a>
+                        </li>
+
+                        @if (Context.Session.GetInt32("UserId") != null)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-dark"
+                                   asp-controller="PetAds"
+                                   asp-action="MyAds">
+                                    Moji oglasi
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link text-dark"
+                                   asp-controller="PetAds"
+                                   asp-action="Create">
+                                    + Dodaj oglas
+                                </a>
+                            </li>
+
+                            @if (Context.Session.GetString("UserRole") == "Admin")
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark"
+                                       asp-controller="Admin"
+                                       asp-action="Index">
+                                        Admin panel
+                                    </a>
+                                </li>
+                            }
+                               
+                            
+                        }
+
+                        <li class="nav-item ms-auto d-flex align-items-center">
+
+                            <div class="theme-switch">
+                                <span class="theme-switch-label">
+                                </span>
+
+                                <input type="checkbox"
+                                       id="themeToggle"
+                                       class="theme-toggle">
+
+                                <span class="theme-switch-label">
+                                </span>
+                            </div>
+
+                            @if (Context.Session.GetInt32("UserId") != null)
+                            {
+                                <span class="nav-link text-dark">
+                                     👤@Context.Session.GetString("UserName")
+                                </span>
+
+                                <a class="nav-link text-danger"
+                                   asp-controller="Account"
+                                   asp-action="Logout">
+                                    Odjava
+                                </a>
+                            }
+                            else
+                            {
+                                <a class="nav-link text-dark"
+                                   asp-controller="Account"
+                                   asp-action="Login">
+                                    Prijava
+                                </a>
+
+                                <a class="nav-link text-dark"
+                                   asp-controller="Account"
+                                   asp-action="Register">
+                                    Registracija
+                                </a>
+                            }
+
+                        </li>
+
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            &copy; 2026 - NestaliLjubimci - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+
+    <script>
+    const themeToggle = document.getElementById("themeToggle");
+
+    const savedTheme = localStorage.getItem("theme");
+
+    if (savedTheme === "dark") {
+        document.body.classList.add("dark-theme");
+
+        if (themeToggle) {
+            themeToggle.checked = true;
+        }
+    }
+
+    if (themeToggle) {
+        themeToggle.addEventListener("change", function () {
+
+            if (this.checked) {
+                document.body.classList.add("dark-theme");
+                localStorage.setItem("theme", "dark");
+            }
+            else {
+                document.body.classList.remove("dark-theme");
+                localStorage.setItem("theme", "light");
+            }
+
+        });
+    }
+</script>
+</body>
+</html>

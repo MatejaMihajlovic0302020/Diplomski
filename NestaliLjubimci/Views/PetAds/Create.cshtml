@@ -1,0 +1,145 @@
+﻿@model NestaliLjubimci.Models.PetAd
+
+@{
+    ViewData["Title"] = "Novi oglas";
+}
+
+<div class="container mt-5">
+
+    <h2 class="mb-4">Prijavi nestalog ljubimca</h2>
+
+    <form asp-action="Create" method="post" enctype="multipart/form-data">
+
+        <div asp-validation-summary="All" class="alert alert-danger"></div>
+
+        <div class="mb-3">
+            <label asp-for="PetType" class="form-label">
+                Vrsta ljubimca
+            </label>
+
+            <select asp-for="PetType" class="form-select">
+                <option value="">-- Izaberi --</option>
+                <option value="Pas">Pas</option>
+                <option value="Mačka">Mačka</option>
+                <option value="Drugo">Drugo</option>
+            </select>
+
+            <span asp-validation-for="PetType"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Breed" class="form-label">
+                Rasa
+            </label>
+
+            <input asp-for="Breed"
+                   class="form-control"
+                   placeholder="Npr. Labrador" />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Gender" class="form-label">
+                Pol
+            </label>
+
+            <select asp-for="Gender" class="form-select">
+                <option value="">-- Izaberi --</option>
+                <option value="Mužjak">Mužjak</option>
+                <option value="Ženka">Ženka</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Age" class="form-label">
+                Starost
+            </label>
+
+            <input asp-for="Age"
+                   type="number"
+                   min="0"
+                   class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Description" class="form-label">
+                Opis
+            </label>
+
+            <textarea asp-for="Description"
+                      class="form-control"
+                      rows="4"
+                      placeholder="Opišite ljubimca..."></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Characteristics" class="form-label">
+                Prepoznatljive karakteristike
+            </label>
+
+            <textarea asp-for="Characteristics"
+                      class="form-control"
+                      rows="3"
+                      placeholder="Npr. bela fleka na grudima, plava ogrlica..."></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="MissingLocation" class="form-label">
+                Mesto nestanka
+            </label>
+
+            <input asp-for="MissingLocation"
+                   class="form-control"
+                   placeholder="Npr. Novi Sad, Detelinara" />
+
+            <span asp-validation-for="MissingLocation"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="MissingDate" class="form-label">
+                Datum nestanka
+            </label>
+
+            <input asp-for="MissingDate"
+                   type="date"
+                   class="form-control" />
+
+            <span asp-validation-for="MissingDate"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Contact" class="form-label">
+                Kontakt
+            </label>
+
+            <input asp-for="Contact"
+                   class="form-control"
+                   placeholder="Telefon ili email" />
+
+            <span asp-validation-for="Contact"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Fotografija ljubimca</label>
+
+            <input type="file"
+                   name="imageFile"
+                   class="form-control"
+                   accept="image/*" />
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Objavi oglas
+        </button>
+
+        <a asp-action="Index"
+           class="btn btn-secondary">
+            Nazad
+        </a>
+
+    </form>
+
+</div>
